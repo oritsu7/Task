@@ -101,8 +101,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Author
 
-Created with ❤️ for productivity enthusiasts.
-
+Created with ❤️ by Ansh Vardhan Yadav
 ---
 
 **Get organized. Stay productive. Use Task.**
