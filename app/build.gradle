@@ -6,12 +6,27 @@ android {
     namespace 'com.example.task'
     compileSdk 34
 
+    signingConfigs {
+        release {
+            storeFile file('/home/ansh/task-app.keystore')
+            storePassword 'task123456'
+            keyAlias 'task-key'
+            keyPassword 'task123456'
+        }
+    }
+
     defaultConfig {
         applicationId "com.example.task"
         minSdk 24
         targetSdk 34
         versionCode 1
         versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+        }
     }
 }
 
