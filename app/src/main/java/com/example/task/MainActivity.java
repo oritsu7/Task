@@ -12,6 +12,7 @@ import android.view.animation.Animation;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -94,13 +95,9 @@ public class MainActivity extends AppCompatActivity {
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
             inputLayout.addView(taskInput, inputParams);
 
-            TextView addButton = new TextView(this);
-            addButton.setText("+");
-            addButton.setTextColor(BACKGROUND_COLOR);
-            addButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32);
-            addButton.setBackgroundColor(SECONDARY_COLOR);
-            addButton.setGravity(Gravity.CENTER);
-            addButton.setTypeface(null, android.graphics.Typeface.BOLD);
+            ImageView addButton = new ImageView(this);
+            addButton.setImageResource(R.drawable.add96);
+            addButton.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
             LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(dp(56), dp(56));
             buttonParams.gravity = Gravity.CENTER_VERTICAL;
             buttonParams.setMarginEnd(dp(4));
@@ -122,7 +119,7 @@ public class MainActivity extends AppCompatActivity {
                 public View getView(int position, View convertView, ViewGroup parent) {
                     LinearLayout cardLayout;
                     TextView taskText;
-                    TextView deleteBtn;
+                    ImageView deleteBtn;
 
                     if (convertView == null) {
                         cardLayout = new LinearLayout(MainActivity.this);
@@ -138,13 +135,12 @@ public class MainActivity extends AppCompatActivity {
                                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
                         cardLayout.addView(taskText, textParams);
 
-                        deleteBtn = new TextView(MainActivity.this);
-                        deleteBtn.setText("✕");
-                        deleteBtn.setTextColor(ERROR_COLOR);
-                        deleteBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
-                        deleteBtn.setPadding(dp(12), 0, 0, 0);
+                        deleteBtn = new ImageView(MainActivity.this);
+                        deleteBtn.setImageResource(R.drawable.done96);
+                        deleteBtn.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
                         LinearLayout.LayoutParams deleteParams = new LinearLayout.LayoutParams(
-                                dp(48), LinearLayout.LayoutParams.WRAP_CONTENT);
+                                dp(48), dp(48));
+                        deleteParams.setMarginStart(dp(12));
                         cardLayout.addView(deleteBtn, deleteParams);
 
                         cardLayout.setTag(new View[]{taskText, deleteBtn});
@@ -152,7 +148,7 @@ public class MainActivity extends AppCompatActivity {
                         cardLayout = (LinearLayout) convertView;
                         View[] views = (View[]) cardLayout.getTag();
                         taskText = (TextView) views[0];
-                        deleteBtn = (TextView) views[1];
+                        deleteBtn = (ImageView) views[1];
                     }
 
                     taskText.setText(getItem(position));
