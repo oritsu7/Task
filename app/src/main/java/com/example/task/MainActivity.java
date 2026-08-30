@@ -2,6 +2,7 @@ package com.example.task;
 
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -154,6 +155,7 @@ public class MainActivity extends AppCompatActivity {
                     taskText.setText(getItem(position));
 
                     deleteBtn.setOnClickListener(v -> {
+                        playSound(R.raw.done);
                         int currentPos = ((ListView) parent).getPositionForView(cardLayout);
                         if (currentPos != AdapterView.INVALID_POSITION && currentPos < items.size()) {
                             Animation fadeOut = new AlphaAnimation(1.0f, 0.0f);
@@ -180,6 +182,7 @@ public class MainActivity extends AppCompatActivity {
             });
 
             addButton.setOnClickListener(v -> {
+                playSound(R.raw.add);
                 String newTask = taskInput.getText().toString().trim();
                 if (!newTask.isEmpty()) {
                     items.add(0, newTask);
@@ -245,5 +248,17 @@ public class MainActivity extends AppCompatActivity {
     private int dp(int value) {
         return (int) TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_DIP, value, getResources().getDisplayMetrics());
+    }
+
+    private void playSound(int soundResourceId) {
+        try {
+            MediaPlayer mp = MediaPlayer.create(this, soundResourceId);
+            if (mp != null) {
+                mp.setOnCompletionListener(MediaPlayer::release);
+                mp.start();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
