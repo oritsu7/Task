@@ -8,21 +8,30 @@ A simple, elegant Android task management app built with Java and Material Desig
 - Add new tasks with one tap
 - Delete completed tasks with the checkmark button
 - View all your tasks in a clean, organized list
+- Sound effects for add and done actions
+
+🎨 **Customizable Theme System**
+- Full-screen theme customizer with 8 color fields
+- Customize: Title background, app background, text colors, boxes, SVG icons, and status bar
+- Enter hex color codes directly (without #)
+- Reset to defaults option
+- All color changes persist across app restarts
 
 🎨 **Modern Design**
-- Beautiful gradient header with purple and cyan colors
+- Beautiful gradient header with customizable colors
 - Dark theme optimized for easy viewing
 - Crisp SVG icons for all actions
 - Smooth animations when deleting tasks
 
 💾 **Persistent Storage**
 - Tasks are automatically saved to your device
-- Your data persists even after closing the app
+- Theme colors persist even after closing the app
+- Your data stays private on your device
 - SharedPreferences for secure local storage
 
 ## Screenshots
 
-![Task App Screenshot](TaskScreenshot.jpg)
+![Task App Screenshot](screenshot2.jpg)
 
 ## Download
 

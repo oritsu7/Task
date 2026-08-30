@@ -1,5 +1,6 @@
 package com.example.task;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.media.MediaPlayer;
@@ -31,14 +32,8 @@ public class MainActivity extends AppCompatActivity {
     private static final String TASKS_KEY = "tasks_json";
 
     private SharedPreferences prefs;
-    private static final int PRIMARY_COLOR = 0xFF6366F1;
-    private static final int SECONDARY_COLOR = 0xFF26C6DA;
-    private static final int BACKGROUND_COLOR = 0xFF0F0F1E;
-    private static final int SURFACE_COLOR = 0xFF1A1A2E;
-    private static final int SURFACE_LIGHT = 0xFF252545;
-    private static final int ERROR_COLOR = 0xFFEF5350;
-    private static final int TEXT_PRIMARY = 0xFFFFFFFF;
-    private static final int TEXT_SECONDARY = 0xFFB0B0C0;
+    private ThemeManager themeManager;
+    private ThemeManager.Theme currentTheme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,32 +41,54 @@ public class MainActivity extends AppCompatActivity {
 
         try {
             prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+            themeManager = new ThemeManager(this);
+            currentTheme = themeManager.getCurrentTheme();
+
+            // Set status bar color
+            getWindow().setStatusBarColor(currentTheme.statusBarColor);
 
             LinearLayout root = new LinearLayout(this);
             root.setOrientation(LinearLayout.VERTICAL);
-            root.setBackgroundColor(BACKGROUND_COLOR);
+            root.setBackgroundColor(currentTheme.appBg);
 
-            // Header
-            LinearLayout headerLayout = new LinearLayout(this);
-            headerLayout.setOrientation(LinearLayout.VERTICAL);
-            headerLayout.setBackgroundColor(PRIMARY_COLOR);
-            headerLayout.setPadding(dp(24), dp(32), dp(24), dp(24));
+            // Header with theme icon
+            LinearLayout headerContainer = new LinearLayout(this);
+            headerContainer.setOrientation(LinearLayout.HORIZONTAL);
+            headerContainer.setBackgroundColor(currentTheme.titleBg);
+            headerContainer.setPadding(dp(24), dp(32), dp(24), dp(24));
+            headerContainer.setGravity(Gravity.CENTER_VERTICAL);
+
+            LinearLayout textContainer = new LinearLayout(this);
+            textContainer.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
 
             TextView title = new TextView(this);
             title.setText("Task");
-            title.setTextColor(TEXT_PRIMARY);
+            title.setTextColor(currentTheme.textPrimary);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32);
             title.setTypeface(null, android.graphics.Typeface.BOLD);
-            headerLayout.addView(title);
+            textContainer.addView(title);
 
             TextView subtitle = new TextView(this);
             subtitle.setText("Stay organized and productive");
-            subtitle.setTextColor(0xFFE8EAFF);
+            subtitle.setTextColor(currentTheme.textPrimary);
             subtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             subtitle.setPadding(0, dp(8), 0, 0);
-            headerLayout.addView(subtitle);
+            textContainer.addView(subtitle);
 
-            root.addView(headerLayout);
+            headerContainer.addView(textContainer, textParams);
+
+            // Theme icon button
+            ImageView themeButton = new ImageView(this);
+            themeButton.setImageResource(R.drawable.setting96);
+            themeButton.setColorFilter(currentTheme.svgIconColor);
+            themeButton.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            LinearLayout.LayoutParams themeParams = new LinearLayout.LayoutParams(dp(48), dp(48));
+            themeParams.setMarginStart(dp(12));
+            headerContainer.addView(themeButton, themeParams);
+
+            root.addView(headerContainer);
 
             // Content Container
             LinearLayout contentContainer = new LinearLayout(this);
@@ -81,15 +98,15 @@ public class MainActivity extends AppCompatActivity {
             // Input Section
             LinearLayout inputLayout = new LinearLayout(this);
             inputLayout.setOrientation(LinearLayout.HORIZONTAL);
-            inputLayout.setBackgroundColor(SURFACE_COLOR);
+            inputLayout.setBackgroundColor(currentTheme.surfaceColor);
             inputLayout.setPadding(dp(16), dp(12), dp(12), dp(12));
             inputLayout.setGravity(Gravity.CENTER_VERTICAL);
 
             EditText taskInput = new EditText(this);
             taskInput.setHint("What needs to be done?");
-            taskInput.setHintTextColor(TEXT_SECONDARY);
-            taskInput.setTextColor(TEXT_PRIMARY);
-            taskInput.setBackgroundColor(SURFACE_COLOR);
+            taskInput.setHintTextColor(currentTheme.textSecondary);
+            taskInput.setTextColor(currentTheme.textPrimary);
+            taskInput.setBackgroundColor(currentTheme.surfaceColor);
             taskInput.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             taskInput.setPadding(dp(16), dp(16), dp(12), dp(16));
             LinearLayout.LayoutParams inputParams = new LinearLayout.LayoutParams(
@@ -98,6 +115,7 @@ public class MainActivity extends AppCompatActivity {
 
             ImageView addButton = new ImageView(this);
             addButton.setImageResource(R.drawable.add96);
+            addButton.setColorFilter(currentTheme.svgIconColor);
             addButton.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
             LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(dp(56), dp(56));
             buttonParams.gravity = Gravity.CENTER_VERTICAL;
@@ -110,7 +128,7 @@ public class MainActivity extends AppCompatActivity {
 
             TextView emptyState = new TextView(this);
             emptyState.setText("No tasks yet.\nAdd one to get started!");
-            emptyState.setTextColor(TEXT_SECONDARY);
+            emptyState.setTextColor(currentTheme.textSecondary);
             emptyState.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             emptyState.setGravity(Gravity.CENTER);
             emptyState.setPadding(dp(24), dp(48), dp(24), dp(48));
@@ -125,12 +143,12 @@ public class MainActivity extends AppCompatActivity {
                     if (convertView == null) {
                         cardLayout = new LinearLayout(MainActivity.this);
                         cardLayout.setOrientation(LinearLayout.HORIZONTAL);
-                        cardLayout.setBackgroundColor(SURFACE_LIGHT);
+                        cardLayout.setBackgroundColor(currentTheme.surfaceLight);
                         cardLayout.setPadding(dp(16), dp(16), dp(16), dp(16));
                         cardLayout.setGravity(Gravity.CENTER_VERTICAL);
 
                         taskText = new TextView(MainActivity.this);
-                        taskText.setTextColor(TEXT_PRIMARY);
+                        taskText.setTextColor(currentTheme.textPrimary);
                         taskText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
                         LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
                                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
@@ -138,6 +156,7 @@ public class MainActivity extends AppCompatActivity {
 
                         deleteBtn = new ImageView(MainActivity.this);
                         deleteBtn.setImageResource(R.drawable.done96);
+                        deleteBtn.setColorFilter(currentTheme.svgIconColor);
                         deleteBtn.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
                         LinearLayout.LayoutParams deleteParams = new LinearLayout.LayoutParams(
                                 dp(48), dp(48));
@@ -175,7 +194,7 @@ public class MainActivity extends AppCompatActivity {
             listView.setAdapter(adapter);
             listView.setDivider(null);
             listView.setDividerHeight(0);
-            listView.setBackgroundColor(BACKGROUND_COLOR);
+            listView.setBackgroundColor(currentTheme.appBg);
 
             listView.setOnItemClickListener((AdapterView<?> parent, View view, int position, long id) -> {
                 Toast.makeText(MainActivity.this, "✓ " + items.get(position), Toast.LENGTH_SHORT).show();
@@ -193,6 +212,12 @@ public class MainActivity extends AppCompatActivity {
                 } else {
                     Toast.makeText(MainActivity.this, "Please enter a task", Toast.LENGTH_SHORT).show();
                 }
+            });
+
+            // Theme button click listener
+            themeButton.setOnClickListener(v -> {
+                Intent intent = new Intent(MainActivity.this, ThemeDialog.class);
+                startActivityForResult(intent, 1);
             });
 
             contentContainer.addView(emptyState);
@@ -260,5 +285,65 @@ public class MainActivity extends AppCompatActivity {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 1 && resultCode == RESULT_OK) {
+            // Theme changed, recreate activity to apply new colors
+            recreate();
+        }
+    }
+
+    private void refreshTheme(LinearLayout root, LinearLayout headerContainer, LinearLayout contentContainer,
+                              LinearLayout inputLayout, TextView emptyState, ListView listView, ArrayAdapter adapter) {
+        // Update status bar color
+        getWindow().setStatusBarColor(currentTheme.statusBarColor);
+
+        // Update root background
+        root.setBackgroundColor(currentTheme.appBg);
+
+        // Update header background and text colors
+        headerContainer.setBackgroundColor(currentTheme.titleBg);
+        for (int i = 0; i < headerContainer.getChildCount(); i++) {
+            View child = headerContainer.getChildAt(i);
+            if (child instanceof LinearLayout) {
+                LinearLayout textContainer = (LinearLayout) child;
+                for (int j = 0; j < textContainer.getChildCount(); j++) {
+                    View textChild = textContainer.getChildAt(j);
+                    if (textChild instanceof TextView) {
+                        ((TextView) textChild).setTextColor(currentTheme.textPrimary);
+                    }
+                }
+            } else if (child instanceof ImageView) {
+                ((ImageView) child).setColorFilter(currentTheme.svgIconColor);
+            }
+        }
+
+        // Update content container background
+        contentContainer.setBackgroundColor(currentTheme.appBg);
+
+        // Update input layout background
+        inputLayout.setBackgroundColor(currentTheme.surfaceColor);
+        for (int i = 0; i < inputLayout.getChildCount(); i++) {
+            View child = inputLayout.getChildAt(i);
+            if (child instanceof EditText) {
+                ((EditText) child).setHintTextColor(currentTheme.textSecondary);
+                ((EditText) child).setTextColor(currentTheme.textPrimary);
+                ((EditText) child).setBackgroundColor(currentTheme.surfaceColor);
+            } else if (child instanceof ImageView) {
+                ((ImageView) child).setColorFilter(currentTheme.svgIconColor);
+            }
+        }
+
+        // Update empty state text color
+        emptyState.setTextColor(currentTheme.textSecondary);
+
+        // Update list view background
+        listView.setBackgroundColor(currentTheme.appBg);
+
+        // Notify adapter to refresh task cards
+        adapter.notifyDataSetChanged();
     }
 }
