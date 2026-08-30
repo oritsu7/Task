@@ -31,7 +31,9 @@ A simple, elegant Android task management app built with Java and Material Desig
 
 ## Screenshots
 
-![Task App Screenshot](screenshot2.jpeg)
+![Task App Screenshot](TaskScreenshot.jpg)
+
+![Task App Theme Customizer](screenshot2.jpeg)
 
 ## Download
 
