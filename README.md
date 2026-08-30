@@ -31,7 +31,7 @@ A simple, elegant Android task management app built with Java and Material Desig
 
 ## Screenshots
 
-![Task App Screenshot](screenshot2.jpg)
+![Task App Screenshot](screenshot2.jpeg)
 
 ## Download
 
@@ -47,13 +47,18 @@ You can download the release APK and install it directly on your Android device:
 
 - Minimum Android Version: Android 7.0 (API 24)
 - Target Android Version: Android 14 (API 34)
-- File Size: ~4.3 MB
+- File Size: ~5.7 MB
 
 ## How to Use
 
 1. **Add a Task:** Type in the text field "What needs to be done?" and tap the plus button
 2. **Delete a Task:** Tap the checkmark icon on any task to remove it
 3. **View Tasks:** All your tasks appear in the list below the input field
+4. **Customize Theme:** Tap the settings icon (⚙️) in the top-right corner to open the full-screen theme customizer
+   - Enter 6-digit hex color codes (without #) for each customizable element
+   - Click **Save** to apply changes
+   - Click **Reset** to restore default colors
+   - Use the back arrow to close without saving
 
 ## Tech Stack
 
@@ -77,16 +82,24 @@ You can download the release APK and install it directly on your Android device:
 ```
 app/src/main/
 ├── java/com/example/task/
-│   └── MainActivity.java
-└── res/
-    ├── drawable/
-    │   ├── add96.xml (SVG add button icon)
-    │   └── done96.xml (SVG checkmark icon)
-    ├── mipmap/
-    │   └── icon.png (app icon)
-    └── values/
-        ├── colors.xml
-        └── styles.xml
+│   ├── MainActivity.java (Main app activity)
+│   ├── ThemeManager.java (Theme color management)
+│   └── ThemeDialog.java (Full-screen theme customizer)
+├── res/
+│   ├── drawable/
+│   │   ├── add96.xml (SVG add button icon)
+│   │   ├── done96.xml (SVG checkmark icon)
+│   │   ├── back96.xml (SVG back arrow icon)
+│   │   ├── setting96.xml (SVG settings icon)
+│   │   └── theme96.xml (SVG theme icon)
+│   ├── raw/
+│   │   ├── add.wav (Add button sound)
+│   │   └── done.wav (Done button sound)
+│   ├── mipmap/
+│   │   └── icon.png (app icon)
+│   └── values/
+│       ├── colors.xml
+│       └── styles.xml
 ```
 
 ## Building from Source
